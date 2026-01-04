@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Tawanya❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.18);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        max-width: 420px;
+        z-index: 10;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1.3rem;
+        line-height: 1.7;
+        min-height: 80px;
+        white-space: pre-line;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: #ff4d6d;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #ffe3ea;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: fall linear forwards;
+        color: rgba(255,255,255,0.85);
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-10vh); opacity: 1; }
+        to { transform: translateY(110vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="title">Tawanya Sethi ❤️</h1>
+    <p id="message"></p>
+    <button onclick="startLove()">Click Me</button>
+</div>
+
+<script>
+const text =
+"I LOVE YOU ❤️\n\n" +
+"Tawanya, this little page is just for you.\n" +
+"You make my world brighter every single day.\n\n" +
+"Forever yours,\nChirag 💖";
+
+let index = 0;
+
+function startLove() {
+    document.getElementById("title").innerText = "I Love You ❤️";
+    document.getElementById("message").innerText = "";
+    index = 0;
+    typeEffect();
+}
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("message").innerText += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 50);
+    }
+}
+
+// Falling hearts animation
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
